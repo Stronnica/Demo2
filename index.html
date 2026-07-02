@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aurelia — Studio Kosmetyczne & Spa | Sopot</title>
+<meta name="description" content="Aurelia — kameralne studio kosmetyczne w Sopocie. Pielęgnacja twarzy, masaż Kobido, oczyszczanie wodorowe. ul. Bohaterów Monte Cassino 21." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --porcelain:#FBF8F6;
+    --cloud:#F2ECE8;
+    --sand:#EDE4DE;
+    --ink:#2F2A2B;
+    --muted:#8B8083;
+    --line:#E7DCD6;
+    --mauve:#A87E8B;
+    --mauve-deep:#7C596A;
+    --sage:#94A695;
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --sans:'Jost',system-ui,sans-serif;
+    --wrap:1140px;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{animation:none!important;transition:none!important;}}
+  body{margin:0;background:var(--porcelain);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.8;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;letter-spacing:.005em;}
+  p{margin:0;} a{color:inherit;text-decoration:none;} img,svg{display:block;max-width:100%;} ul{margin:0;padding:0;list-style:none;}
+  ::selection{background:var(--mauve);color:#fff;}
+  :focus-visible{outline:1.5px solid var(--mauve);outline-offset:4px;}
+  .wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:26px;}
+  section{padding-block:90px;}
+  .eyebrow{font-family:var(--sans);font-weight:400;text-transform:uppercase;letter-spacing:.42em;font-size:12px;color:var(--mauve-deep);display:block;margin-bottom:22px;}
+  .center{text-align:center;} .center .eyebrow{margin-inline:auto;}
+
+  .btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--sans);font-weight:400;letter-spacing:.18em;text-transform:uppercase;font-size:12.5px;padding:16px 34px;border:1px solid var(--ink);border-radius:999px;transition:.3s ease;background:transparent;color:var(--ink);cursor:pointer;}
+  .btn:hover{background:var(--ink);color:var(--porcelain);}
+  .btn-fill{background:var(--mauve);border-color:var(--mauve);color:#fff;}
+  .btn-fill:hover{background:var(--mauve-deep);border-color:var(--mauve-deep);color:#fff;}
+
+  header.site{position:sticky;top:0;z-index:50;background:rgba(251,248,246,.8);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s;}
+  header.site.scrolled{border-bottom-color:var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:84px;}
+  .logo{font-family:var(--serif);font-size:28px;letter-spacing:.16em;display:flex;align-items:center;gap:12px;}
+  .logo .dot{width:8px;height:8px;border-radius:50%;background:var(--mauve);display:inline-block;}
+  nav.links{display:none;gap:40px;font-family:var(--sans);font-weight:400;text-transform:uppercase;letter-spacing:.2em;font-size:12.5px;}
+  nav.links a{color:var(--muted);transition:color .25s;}
+  nav.links a:hover{color:var(--ink);}
+  .nav-cta{display:none;}
+  .burger{display:flex;flex-direction:column;gap:6px;width:44px;height:44px;justify-content:center;align-items:center;background:none;border:none;cursor:pointer;}
+  .burger span{width:24px;height:1px;background:var(--ink);transition:.3s;}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0;}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .mobile{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s;background:var(--porcelain);border-bottom:1px solid var(--line);}
+  .mobile.open{grid-template-rows:1fr;} .mobile>div{overflow:hidden;}
+  .mobile nav{display:flex;flex-direction:column;padding:14px 26px 28px;}
+  .mobile nav a{padding:15px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:22px;}
+
+  /* Hero */
+  .hero{padding-block:60px 40px;text-align:center;}
+  .hero .eyebrow{margin-inline:auto;}
+  .hero h1{font-size:clamp(3rem,10vw,6.2rem);font-weight:300;letter-spacing:-.01em;}
+  .hero h1 em{font-style:italic;color:var(--mauve-deep);}
+  .hero .lead{max-width:52ch;margin:28px auto 38px;color:var(--muted);font-size:19px;}
+  .hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .hero-visual{margin-top:64px;position:relative;}
+  .arch{
+    height:min(58vw,440px);border-radius:280px 280px 26px 26px;overflow:hidden;position:relative;
+    background:
+      radial-gradient(120% 90% at 50% 0%, var(--sand), var(--cloud) 60%, #E4D6CF 100%);
+    border:1px solid var(--line);
+  }
+  .arch::after{content:"";position:absolute;inset:0;background:
+    radial-gradient(60% 50% at 30% 25%, rgba(168,126,139,.22), transparent 60%),
+    radial-gradient(50% 45% at 78% 70%, rgba(148,166,149,.22), transparent 60%);}
+  .arch .tag{position:absolute;left:50%;top:44%;transform:translateX(-50%);font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,5vw,2.4rem);color:var(--mauve-deep);opacity:.65;}
+  .float{position:absolute;background:var(--porcelain);border:1px solid var(--line);border-radius:16px;padding:16px 20px;box-shadow:0 20px 50px rgba(124,89,106,.10);}
+  .float .n{font-family:var(--serif);font-size:28px;color:var(--mauve-deep);line-height:1;}
+  .float .l{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+  .float.a{left:0;top:20%;} .float.b{right:0;bottom:16%;}
+
+  /* Sekcje ogólne */
+  .head{max-width:640px;margin:0 auto 60px;text-align:center;}
+  .head h2{font-size:clamp(2.4rem,6vw,3.8rem);font-weight:300;}
+  .head p{color:var(--muted);margin-top:16px;}
+
+  /* Usługi */
+  #zabiegi{background:linear-gradient(180deg,var(--porcelain),var(--cloud));}
+  .menu{max-width:760px;margin-inline:auto;}
+  .menu .grp+.grp{margin-top:44px;}
+  .grp h3{font-size:15px;font-family:var(--sans);font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--mauve-deep);text-align:center;margin-bottom:26px;position:relative;}
+  .item{display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);}
+  .item .nm{font-family:var(--serif);font-size:25px;}
+  .item .pr{font-family:var(--serif);font-size:25px;color:var(--mauve-deep);white-space:nowrap;}
+  .item .ds{grid-column:1/-1;color:var(--muted);font-size:14.5px;margin-top:-2px;}
+  .menu-note{text-align:center;margin-top:40px;color:var(--muted);font-style:italic;font-family:var(--serif);font-size:19px;}
+
+  /* O nas */
+  .about{display:grid;gap:56px;align-items:center;}
+  .about .photo{border-radius:24px 24px 200px 200px;height:min(90vw,520px);background:radial-gradient(120% 90% at 50% 100%,var(--sand),var(--cloud));border:1px solid var(--line);position:relative;overflow:hidden;}
+  .about .photo span{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);font-family:var(--serif);font-style:italic;color:var(--muted);opacity:.6;font-size:1.4rem;}
+  .about h2{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:300;margin-bottom:22px;}
+  .about p+p{margin-top:18px;} .about p{color:#5f5658;}
+  .sig{margin-top:28px;font-family:var(--serif);font-style:italic;font-size:26px;color:var(--mauve-deep);}
+  .sig small{display:block;font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:6px;}
+
+  /* Opinie */
+  #opinie{background:var(--cloud);}
+  .reviews{display:grid;gap:26px;}
+  .review{background:var(--porcelain);border:1px solid var(--line);border-radius:20px;padding:38px 32px;text-align:center;}
+  .quote{font-family:var(--serif);font-size:60px;line-height:.4;color:var(--mauve);height:34px;}
+  .review p{font-family:var(--serif);font-size:21px;font-style:italic;color:#4a4143;line-height:1.5;}
+  .stars{color:var(--mauve);letter-spacing:4px;margin:18px 0 12px;font-size:13px;}
+  .review .who{font-family:var(--sans);letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;color:var(--ink);}
+  .review .who small{display:block;text-transform:none;letter-spacing:0;color:var(--muted);font-size:13px;margin-top:4px;font-family:var(--serif);font-style:italic;}
+
+  /* Kontakt */
+  .contact{display:grid;gap:46px;}
+  .contact h2{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:300;margin-bottom:16px;}
+  .contact .rows{margin-top:26px;display:flex;flex-direction:column;gap:20px;}
+  .contact .rows .lbl{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mauve-deep);margin-bottom:2px;}
+  .contact .rows a,.contact .rows p{font-family:var(--serif);font-size:22px;}
+  .card-hours{background:var(--sand);border-radius:22px;padding:36px 32px;border:1px solid var(--line);}
+  .card-hours h3{font-family:var(--sans);font-weight:500;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--mauve-deep);margin-bottom:22px;}
+  .card-hours li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:20px;}
+  .card-hours li:last-child{border-bottom:none;}
+  .card-hours li span:last-child{color:var(--mauve-deep);}
+  .card-hours li.off span:last-child{color:var(--muted);font-style:italic;}
+
+  footer.site{background:var(--ink);color:#D9CFCF;padding:56px 0 40px;text-align:center;}
+  footer .logo{color:#fff;justify-content:center;margin-bottom:14px;}
+  footer p{font-size:14px;color:#B3A8A9;}
+  footer .fl{display:flex;gap:24px;justify-content:center;margin:20px 0;font-family:var(--sans);letter-spacing:.16em;text-transform:uppercase;font-size:12px;}
+  footer .fl a{color:#D9CFCF;} footer .fl a:hover{color:#fff;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  @media(min-width:720px){ .reviews{grid-template-columns:repeat(3,1fr);} }
+  @media(min-width:900px){
+    .about{grid-template-columns:.9fr 1.1fr;} .about.rev .photo{order:2;}
+    .contact{grid-template-columns:1.1fr .9fr;}
+    nav.links{display:flex;} .nav-cta{display:inline-flex;} .burger{display:none;}
+    .menu .cols{display:grid;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="#top" id="top" class="logo">Aurelia<span class="dot"></span></a>
+    <nav class="links">
+      <a href="#zabiegi">Zabiegi</a>
+      <a href="#o-nas">O studiu</a>
+      <a href="#opinie">Opinie</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#kontakt" class="btn btn-fill nav-cta">Umów wizytę</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile" id="mob"><div><nav>
+    <a href="#zabiegi">Zabiegi</a><a href="#o-nas">O studiu</a><a href="#opinie">Opinie</a><a href="#kontakt">Kontakt</a>
+  </nav></div></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Studio kosmetyczne &amp; spa · Sopot</span>
+      <h1>Twoja skóra <em>zasługuje</em><br>na chwilę ciszy</h1>
+      <p class="lead">Kameralne studio przy Monte Cassino, w którym pracujemy bez pośpiechu i na kosmetykach, którym ufamy. Jeden gabinet, pełna uwaga poświęcona tylko Tobie.</p>
+      <div class="hero-actions">
+        <a href="#kontakt" class="btn btn-fill">Zarezerwuj zabieg</a>
+        <a href="#zabiegi" class="btn">Zobacz ofertę</a>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="arch"><span class="tag">chwila dla siebie</span></div>
+        <div class="float a"><div class="n">15</div><div class="l">lat doświadczenia</div></div>
+        <div class="float b"><div class="n">4.9★</div><div class="l">opinie klientek</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="zabiegi">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Oferta</span>
+        <h2>Zabiegi i&nbsp;cennik</h2>
+        <p>Każdą wizytę zaczynamy od rozmowy o Twojej skórze i dobieramy zabieg pod jej potrzeby — nie odwrotnie.</p>
+      </div>
+      <div class="menu">
+        <div class="grp reveal">
+          <h3>Pielęgnacja twarzy</h3>
+          <div class="item"><span class="nm">Oczyszczanie wodorowe</span><span class="pr">220 zł</span><span class="ds">Głębokie oczyszczenie i dotlenienie — skóra od razu wygładzona i rozświetlona.</span></div>
+          <div class="item"><span class="nm">Mikrodermabrazja diamentowa</span><span class="pr">180 zł</span><span class="ds">Złuszczanie naskórka, spłycenie drobnych blizn i rozjaśnienie cery.</span></div>
+          <div class="item"><span class="nm">Peeling kawitacyjny</span><span class="pr">150 zł</span><span class="ds">Delikatne oczyszczanie ultradźwiękami — idealne dla cery wrażliwej.</span></div>
+          <div class="item"><span class="nm">Zabieg z kwasem hialuronowym</span><span class="pr">190 zł</span><span class="ds">Intensywne nawilżenie dla skóry przesuszonej i zmęczonej.</span></div>
+        </div>
+        <div class="grp reveal">
+          <h3>Masaż i&nbsp;rytuały</h3>
+          <div class="item"><span class="nm">Masaż twarzy Kobido</span><span class="pr">200 zł</span><span class="ds">Japoński „lifting bez skalpela” — ujędrnia i modeluje owal twarzy.</span></div>
+          <div class="item"><span class="nm">Mezoterapia mikroigłowa</span><span class="pr">350 zł</span><span class="ds">Koktajl witaminowy wprowadzany w skórę — kuracja w seriach.</span></div>
+          <div class="item"><span class="nm">Manicure hybrydowy</span><span class="pr">120 zł</span><span class="ds">Trwały kolor z pielęgnacją dłoni i skórek.</span></div>
+        </div>
+        <p class="menu-note reveal">Zabiegi łączymy w pakiety — o szczegóły zapytaj przy rezerwacji.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="o-nas">
+    <div class="wrap about reveal">
+      <div class="photo"><span>gabinet Aurelii, Sopot</span></div>
+      <div>
+        <span class="eyebrow">O studiu</span>
+        <h2>Prowadzę Aurelię tak, jak sama chciałabym być traktowana</h2>
+        <p>Nazywam się Karolina i od piętnastu lat zajmuję się kosmetologią. Aurelię otworzyłam w 2019 roku w kamienicy przy Monte Cassino, kilka kroków od molo — chciałam miejsca kameralnego, bez taśmowego rytmu dużych salonów.</p>
+        <p>Przyjmuję jedną osobę w danym momencie. Dzięki temu mam czas doradzić Ci pielęgnację domową i naprawdę przyjrzeć się Twojej skórze, zamiast pędzić do kolejnej klientki. Pracuję na kosmetykach, które sama testuję i którym ufam.</p>
+        <div class="sig">Karolina<small>Właścicielka i kosmetolog</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="opinie">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Opinie</span>
+        <h2>Głosy naszych klientek</h2>
+      </div>
+      <div class="reviews">
+        <div class="review reveal">
+          <div class="quote">”</div>
+          <p>Po sezonie i słońcu moja cera była w opłakanym stanie. Seria oczyszczań wodorowych u Karoliny zdziałała cuda — koleżanki pytają, co zmieniłam.</p>
+          <div class="stars">★★★★★</div>
+          <div class="who">Magdalena R.<small>Gdynia</small></div>
+        </div>
+        <div class="review reveal">
+          <div class="quote">”</div>
+          <p>Kobido to mój comiesięczny rytuał. Wychodzę odprężona, a owal twarzy naprawdę wygląda lepiej. Atmosfera w gabinecie jest cudownie spokojna.</p>
+          <div class="stars">★★★★★</div>
+          <div class="who">Anna L.<small>klientka od 2020</small></div>
+        </div>
+        <div class="review reveal">
+          <div class="quote">”</div>
+          <p>Bałam się mezoterapii, ale zostałam wszystko dokładnie wytłumaczona i poprowadzona krok po kroku. Efekt po serii przerósł moje oczekiwania.</p>
+          <div class="stars">★★★★★</div>
+          <div class="who">Joanna W.<small>Sopot</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="wrap contact">
+      <div class="reveal">
+        <span class="eyebrow">Kontakt</span>
+        <h2>Zapraszamy do&nbsp;Aurelii</h2>
+        <p style="color:var(--muted);max-width:44ch">Rezerwacja telefoniczna lub mailowa. Na wizytę prosimy przyjść kilka minut wcześniej — zaczniemy od filiżanki herbaty.</p>
+        <div class="rows">
+          <div><div class="lbl">Adres</div><p>ul. Bohaterów Monte Cassino 21, 81-767 Sopot</p></div>
+          <div><div class="lbl">Telefon</div><a href="tel:+48607889112">607 889 112</a></div>
+          <div><div class="lbl">E-mail</div><a href="mailto:kontakt@aurelia-sopot.pl">kontakt@aurelia-sopot.pl</a></div>
+        </div>
+        <div style="margin-top:30px"><a href="tel:+48607889112" class="btn btn-fill">Zadzwoń i umów wizytę</a></div>
+      </div>
+      <div class="card-hours reveal">
+        <h3>Godziny otwarcia</h3>
+        <ul>
+          <li><span>Poniedziałek</span><span>nieczynne</span></li>
+          <li><span>Wt — Pt</span><span>10:00 – 19:00</span></li>
+          <li><span>Sobota</span><span>09:00 – 14:00</span></li>
+          <li class="off"><span>Niedziela</span><span>nieczynne</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <a href="#top" class="logo" style="display:inline-flex">Aurelia<span class="dot"></span></a>
+    <div class="fl">
+      <a href="#zabiegi">Zabiegi</a><a href="#o-nas">O studiu</a><a href="#kontakt">Kontakt</a>
+    </div>
+    <p>ul. Bohaterów Monte Cassino 21, Sopot · 607 889 112</p>
+    <p style="margin-top:8px">© <span id="rok">2026</span> Aurelia Studio Kosmetyczne</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('rok').textContent=new Date().getFullYear();
+  var h=document.querySelector('header.site');
+  var onS=function(){h.classList.toggle('scrolled',window.scrollY>8);};onS();
+  window.addEventListener('scroll',onS,{passive:true});
+  var b=document.getElementById('burger'),m=document.getElementById('mob');
+  b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded','false');});});
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver'in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e){io.observe(e);});
+  }else{els.forEach(function(e){e.classList.add('in');});}
+})();
+</script>
+<!-- ===== Baner / komunikat DEMO (studio Stronnica) ===== -->
+<style>
+  .demo-badge{position:fixed;left:16px;bottom:16px;z-index:1000;font-family:'Jost',sans-serif;font-weight:400;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;background:#A87E8B;color:#fff;padding:11px 17px;border:none;border-radius:999px;cursor:pointer;box-shadow:0 12px 30px rgba(124,89,106,.32);display:inline-flex;align-items:center;gap:9px;}
+  .demo-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:demoPulse 2.4s infinite;}
+  @keyframes demoPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55);}70%{box-shadow:0 0 0 8px rgba(255,255,255,0);}100%{box-shadow:0 0 0 0 rgba(255,255,255,0);}}
+  .demo-badge:hover{background:#7C596A;}
+  .demo-modal{position:fixed;inset:0;z-index:1001;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(47,42,43,.5);backdrop-filter:blur(6px);}
+  .demo-modal.show{display:flex;animation:demoFade .35s ease;}
+  @keyframes demoFade{from{opacity:0}to{opacity:1}}
+  .demo-card{max-width:470px;width:100%;background:#FBF8F6;color:#2F2A2B;border:1px solid #E7DCD6;border-radius:22px;padding:40px 34px;box-shadow:0 40px 90px rgba(124,89,106,.28);font-family:'Jost',sans-serif;font-weight:300;text-align:center;}
+  .demo-card .de-eb{display:block;font-family:'Jost',sans-serif;font-weight:400;font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:#7C596A;margin-bottom:16px;}
+  .demo-card h2{font-family:'Cormorant Garamond',serif;font-weight:400;color:#2F2A2B;font-size:38px;margin:0 0 16px;line-height:1.05;}
+  .demo-card p{margin:0 0 14px;font-size:16px;line-height:1.7;color:#6d6467;}
+  .demo-card p strong{color:#2F2A2B;font-weight:500;}
+  .demo-card .de-contact{background:#F2ECE8;border:1px solid #E7DCD6;border-radius:14px;padding:16px 18px;color:#2F2A2B;font-size:15px;margin-top:6px;}
+  .demo-card .de-contact a{color:#7C596A;font-weight:500;word-break:break-all;}
+  .demo-card .de-close{margin-top:24px;width:100%;font-family:'Jost',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;padding:16px;border:none;border-radius:999px;background:#A87E8B;color:#fff;cursor:pointer;transition:.25s;}
+  .demo-card .de-close:hover{background:#7C596A;transform:translateY(-1px);}
+</style>
+<button class="demo-badge" id="demoBadge" aria-label="To jest strona demo studia Stronnica – kliknij po informacje">Demo · projekt Stronnica</button>
+<div class="demo-modal" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+  <div class="demo-card">
+    <span class="de-eb">Studio internetowe Stronnica</span>
+    <h2 id="demoTitle">To jest strona demo</h2>
+    <p>Oglądasz projekt pokazowy przygotowany przez studio <strong>Stronnica</strong>. Nazwa firmy, ceny, opinie oraz dane kontaktowe są <strong>fikcyjne</strong> — to nie jest prawdziwa usługa i nie służy do rezerwacji, zamówień ani płatności.</p>
+    <div class="de-contact">Chcesz taką stronę dla swojej firmy? Napisz do nas:<br><a href="mailto:kontakt.stronnica@proton.me">kontakt.stronnica@proton.me</a></div>
+    <button class="de-close" id="demoClose">Rozumiem, oglądam demo</button>
+  </div>
+</div>
+<script>
+(function(){
+  var modal=document.getElementById('demoModal'),badge=document.getElementById('demoBadge'),close=document.getElementById('demoClose');
+  function open(){modal.classList.add('show');}
+  function hide(){modal.classList.remove('show');try{sessionStorage.setItem('stronnica_demo_seen','1');}catch(e){}}
+  try{if(!sessionStorage.getItem('stronnica_demo_seen'))open();}catch(e){open();}
+  close.addEventListener('click',hide);
+  badge.addEventListener('click',open);
+  modal.addEventListener('click',function(e){if(e.target===modal)hide();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('show'))hide();});
+})();
+</script>
+</body>
+</html>
